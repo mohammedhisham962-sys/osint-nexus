@@ -1,0 +1,442 @@
+[
+  {
+    "id": "cat-01",
+    "category_number": 1,
+    "name": "General Search Engine Intelligence",
+    "slug": "general-search-engine-intelligence",
+    "group_name": "Search, Identity & People",
+    "description": "Search engines, meta-search platforms, privacy search engines, and advanced dorking databases for open-web discovery.",
+    "icon": "Search",
+    "subcategories": ["Web Search", "Meta-Search", "Google Dorking", "Privacy Search Engines", "Regional Search"]
+  },
+  {
+    "id": "cat-02",
+    "category_number": 2,
+    "name": "Person and Identity Intelligence",
+    "slug": "person-and-identity-intelligence",
+    "group_name": "Search, Identity & People",
+    "description": "Tools for discovering public identity records, biographical connections, and cross-platform entity profiles.",
+    "icon": "UserCheck",
+    "subcategories": ["Identity Resolution", "People Search", "Entity Linking", "Biographical Lookup"]
+  },
+  {
+    "id": "cat-03",
+    "category_number": 3,
+    "name": "Username Intelligence",
+    "slug": "username-intelligence",
+    "group_name": "Search, Identity & People",
+    "description": "Username enumeration across hundreds or thousands of online platforms, forums, and developer sites.",
+    "icon": "AtSign",
+    "subcategories": ["Username Enumeration", "Handle Correlation", "Alias Discovery"]
+  },
+  {
+    "id": "cat-04",
+    "category_number": 4,
+    "name": "Social Media Intelligence (SOCMINT)",
+    "slug": "social-media-intelligence-socmint",
+    "group_name": "Search, Identity & People",
+    "description": "Collection and analysis of public social media profiles, Telegram channels, posts, and follower graphs.",
+    "icon": "Users",
+    "subcategories": ["Telegram Intelligence", "Instagram OSINT", "X / Twitter OSINT", "Social Graph Analysis"]
+  },
+  {
+    "id": "cat-05",
+    "category_number": 5,
+    "name": "Email Intelligence",
+    "slug": "email-intelligence",
+    "group_name": "Search, Identity & People",
+    "description": "Email discovery, registration checking, sender reputation scoring, and email-to-account pivoting.",
+    "icon": "Mail",
+    "subcategories": ["Email Discovery", "Account Registration Check", "Email Reputation", "Header & Verification"]
+  },
+  {
+    "id": "cat-06",
+    "category_number": 6,
+    "name": "Phone Number Intelligence",
+    "slug": "phone-number-intelligence",
+    "group_name": "Search, Identity & People",
+    "description": "Carrier identification, country/region validation, public footprints, and messaging registration checks for phone numbers.",
+    "icon": "Phone",
+    "subcategories": ["Carrier & Line Lookup", "Number Footprint Search", "Messaging App Check"]
+  },
+  {
+    "id": "cat-07",
+    "category_number": 7,
+    "name": "Domain and DNS Intelligence",
+    "slug": "domain-and-dns-intelligence",
+    "group_name": "Infrastructure & Network",
+    "description": "Subdomain enumeration, DNS record probing, WHOIS/RDAP history, Certificate Transparency logs, and attack-surface mapping.",
+    "icon": "Globe",
+    "subcategories": ["Subdomain Enumeration", "DNS Resolution", "Certificate Transparency", "WHOIS & Passive DNS"]
+  },
+  {
+    "id": "cat-08",
+    "category_number": 8,
+    "name": "IP Address and ASN Intelligence",
+    "slug": "ip-address-and-asn-intelligence",
+    "group_name": "Infrastructure & Network",
+    "description": "BGP routing, Autonomous System Number (ASN) ownership, IP geolocation, abuse reporting, and internet background noise classification.",
+    "icon": "Server",
+    "subcategories": ["BGP & ASN Routing", "IP Geolocation", "IP Reputation & Abuse", "Scanner & Noise Classification"]
+  },
+  {
+    "id": "cat-09",
+    "category_number": 9,
+    "name": "Network Intelligence",
+    "slug": "network-intelligence",
+    "group_name": "Infrastructure & Network",
+    "description": "Internet-wide asset search engines, banner grabbing, packet analysis, and authorized active network discovery.",
+    "icon": "Network",
+    "subcategories": ["Internet Asset Search", "Packet Capture & Analysis", "Port & Service Discovery", "Traffic Monitoring"]
+  },
+  {
+    "id": "cat-10",
+    "category_number": 10,
+    "name": "Website and Web Application Intelligence",
+    "slug": "website-and-web-application-intelligence",
+    "group_name": "Infrastructure & Network",
+    "description": "Web technology fingerprinting, HTTP probing, URL scanning, web archiving, and historical page snapshots.",
+    "icon": "LayoutGrid",
+    "subcategories": ["Tech Stack Fingerprinting", "HTTP Probing", "Sandbox URL Scanning", "Web Archiving"]
+  },
+  {
+    "id": "cat-11",
+    "category_number": 11,
+    "name": "Cloud Infrastructure Intelligence",
+    "slug": "cloud-infrastructure-intelligence",
+    "group_name": "Infrastructure & Network",
+    "description": "Multi-cloud asset enumeration, public storage bucket discovery, and cloud security posture auditing.",
+    "icon": "Cloud",
+    "subcategories": ["Cloud Asset Enumeration", "Public Storage Discovery", "Cloud Posture Audit"]
+  },
+  {
+    "id": "cat-12",
+    "category_number": 12,
+    "name": "Image Intelligence",
+    "slug": "image-intelligence",
+    "group_name": "Media, Imagery & GEOINT",
+    "description": "EXIF metadata extraction, error level analysis, clone detection, computer vision, and pixel-level image manipulation.",
+    "icon": "Image",
+    "subcategories": ["EXIF & Metadata", "Image Forensics & ELA", "Computer Vision", "Image Processing"]
+  },
+  {
+    "id": "cat-13",
+    "category_number": 13,
+    "name": "Image Verification and Reverse Image Search",
+    "slug": "image-verification-and-reverse-image-search",
+    "group_name": "Media, Imagery & GEOINT",
+    "description": "Visual similarity matching, reverse image search engines, and provenance verification for photos.",
+    "icon": "ScanSearch",
+    "subcategories": ["Reverse Image Search", "Visual Matching", "Provenance Verification"]
+  },
+  {
+    "id": "cat-14",
+    "category_number": 14,
+    "name": "Video Intelligence",
+    "slug": "video-intelligence",
+    "group_name": "Media, Imagery & GEOINT",
+    "description": "Video archiving, keyframe extraction, transcoding, and visual verification for online video streams.",
+    "icon": "Video",
+    "subcategories": ["Video Downloading & Archiving", "Keyframe Verification", "Stream & Frame Processing"]
+  },
+  {
+    "id": "cat-15",
+    "category_number": 15,
+    "name": "Audio Intelligence",
+    "slug": "audio-intelligence",
+    "group_name": "Media, Imagery & GEOINT",
+    "description": "Speech-to-text transcription, speaker diarization, spectrogram inspection, and acoustic forensic analysis.",
+    "icon": "AudioWaveform",
+    "subcategories": ["Speech Transcription", "Spectrogram Analysis", "Audio Editing & Forensics"]
+  },
+  {
+    "id": "cat-16",
+    "category_number": 16,
+    "name": "Geospatial Intelligence (GEOINT)",
+    "slug": "geospatial-intelligence-geoint",
+    "group_name": "Media, Imagery & GEOINT",
+    "description": "GIS mapping, street-level crowdsourced imagery, OpenStreetMap querying, terrain analysis, and geolocation tools.",
+    "icon": "MapPin",
+    "subcategories": ["GIS Platforms", "Street-Level Imagery", "Vector Map Queries", "Chronolocation & Shadows"]
+  },
+  {
+    "id": "cat-17",
+    "category_number": 17,
+    "name": "Satellite Intelligence",
+    "slug": "satellite-intelligence",
+    "group_name": "Media, Imagery & GEOINT",
+    "description": "Earth observation portals, multispectral satellite imagery, active fire detection, and historical remote sensing archives.",
+    "icon": "Satellite",
+    "subcategories": ["Earth Observation", "Thermal & Fire Anomaly", "Remote Sensing Archives"]
+  },
+  {
+    "id": "cat-18",
+    "category_number": 18,
+    "name": "Corporate and Business Intelligence",
+    "slug": "corporate-and-business-intelligence",
+    "group_name": "Corporate, Financial & Legal",
+    "description": "Company registries, beneficial ownership databases, legal entity identifiers, and investigative corporate networks.",
+    "icon": "Building2",
+    "subcategories": ["Company Registries", "Beneficial Ownership", "Legal Entity Identifiers", "Investigative Graphs"]
+  },
+  {
+    "id": "cat-19",
+    "category_number": 19,
+    "name": "Financial Intelligence",
+    "slug": "financial-intelligence",
+    "group_name": "Corporate, Financial & Legal",
+    "description": "Regulatory filings, sanctions lists, offshore leak databases, and public financial transparency datasets.",
+    "icon": "Landmark",
+    "subcategories": ["Regulatory Filings", "Sanctions & Watchlists", "Offshore Leaks", "Campaign & Public Finance"]
+  },
+  {
+    "id": "cat-20",
+    "category_number": 20,
+    "name": "Cyber Threat Intelligence (CTI)",
+    "slug": "cyber-threat-intelligence-cti",
+    "group_name": "Threat, Vulnerability & Dark Web",
+    "description": "Threat intelligence platforms (TIP), IOC sharing, MITRE ATT&CK mapping, and automated enrichment orchestrators.",
+    "icon": "ShieldAlert",
+    "subcategories": ["Threat Intel Platforms", "IOC Feeds & Enrichment", "Adversary TTP Frameworks"]
+  },
+  {
+    "id": "cat-21",
+    "category_number": 21,
+    "name": "Malware Intelligence",
+    "slug": "malware-intelligence",
+    "group_name": "Threat, Vulnerability & Dark Web",
+    "description": "Interactive malware sandboxes, sample repositories, malicious URL/IOC feeds, and detection rule languages.",
+    "icon": "Bug",
+    "subcategories": ["Malware Repositories", "Interactive Sandboxes", "Detection Rules (YARA/Sigma)", "Malicious URL Feeds"]
+  },
+  {
+    "id": "cat-22",
+    "category_number": 22,
+    "name": "Vulnerability Intelligence",
+    "slug": "vulnerability-intelligence",
+    "group_name": "Threat, Vulnerability & Dark Web",
+    "description": "CVE catalogues, exploit probability scoring, known exploited vulnerability feeds, and open-source advisory databases.",
+    "icon": "AlertTriangle",
+    "subcategories": ["CVE Databases", "Exploit Scoring & Prioritization", "Exploit Archives", "OSS Advisories"]
+  },
+  {
+    "id": "cat-23",
+    "category_number": 23,
+    "name": "Public Breach and Exposure Intelligence",
+    "slug": "public-breach-and-exposure-intelligence",
+    "group_name": "Threat, Vulnerability & Dark Web",
+    "description": "Credential exposure alerting, infostealer telemetry, misconfigured service discovery, and breach search archives.",
+    "icon": "KeyRound",
+    "subcategories": ["Breach Notification", "Infostealer Intelligence", "Exposed Service Indexing", "Leaked Credential Search"]
+  },
+  {
+    "id": "cat-24",
+    "category_number": 24,
+    "name": "Dark Web Research",
+    "slug": "dark-web-research",
+    "group_name": "Threat, Vulnerability & Dark Web",
+    "description": "Tor anonymity browsers, hidden service search engines, and onion site inspection utilities for defensive research.",
+    "icon": "EyeOff",
+    "subcategories": ["Anonymity Browsers", "Onion Search Engines", "Hidden Service Analysis"]
+  },
+  {
+    "id": "cat-25",
+    "category_number": 25,
+    "name": "Blockchain and Cryptocurrency Intelligence",
+    "slug": "blockchain-and-cryptocurrency-intelligence",
+    "group_name": "Corporate, Financial & Legal",
+    "description": "Block explorers, on-chain entity attribution, transaction graph clustering, DeFi analytics, and scam reporting.",
+    "icon": "Coins",
+    "subcategories": ["Block Explorers", "On-Chain Attribution & Tracing", "DeFi & Protocol Analytics", "Illicit Crypto Tracking"]
+  },
+  {
+    "id": "cat-26",
+    "category_number": 26,
+    "name": "Aviation Intelligence",
+    "slug": "aviation-intelligence",
+    "group_name": "Transport & Domain Telemetry",
+    "description": "ADS-B aircraft tracking, flight transponders, tail-number registries, and aviation telemetry networks.",
+    "icon": "Plane",
+    "subcategories": ["ADS-B Flight Tracking", "Crowdsourced Telemetry", "Aircraft Registries"]
+  },
+  {
+    "id": "cat-27",
+    "category_number": 27,
+    "name": "Maritime Intelligence",
+    "slug": "maritime-intelligence",
+    "group_name": "Transport & Domain Telemetry",
+    "description": "AIS vessel tracking, maritime safety registries, dark-fleet detection, and global fishing transparency.",
+    "icon": "Ship",
+    "subcategories": ["AIS Vessel Tracking", "Fishing & Dark-Fleet Analysis", "Maritime Vessel Registries"]
+  },
+  {
+    "id": "cat-28",
+    "category_number": 28,
+    "name": "Transportation Intelligence",
+    "slug": "transportation-intelligence",
+    "group_name": "Transport & Domain Telemetry",
+    "description": "Rail infrastructure mapping, vehicle VIN decoding, EV charging networks, and public transit datasets.",
+    "icon": "TrainFront",
+    "subcategories": ["Rail Infrastructure", "Vehicle & VIN Registries", "Public Transit & Charging Maps"]
+  },
+  {
+    "id": "cat-29",
+    "category_number": 29,
+    "name": "Government and Public Records Intelligence",
+    "slug": "government-and-public-records-intelligence",
+    "group_name": "Corporate, Financial & Legal",
+    "description": "Open government portals, intergovernmental libraries, FOIA archives, and global development datasets.",
+    "icon": "FileSpreadsheet",
+    "subcategories": ["Intergovernmental Repositories", "Open Government Data", "FOIA & Public Archives"]
+  },
+  {
+    "id": "cat-30",
+    "category_number": 30,
+    "name": "Legal Intelligence",
+    "slug": "legal-intelligence",
+    "group_name": "Corporate, Financial & Legal",
+    "description": "Court dockets, case law search engines, statutory databases, and international regulatory legislation portals.",
+    "icon": "Scale",
+    "subcategories": ["Case Law & Dockets", "Legislation & Statutes", "International Law"]
+  },
+  {
+    "id": "cat-31",
+    "category_number": 31,
+    "name": "Geopolitical Intelligence",
+    "slug": "geopolitical-intelligence",
+    "group_name": "Geopolitics, Science & Verification",
+    "description": "Global event monitoring, conflict tracking, humanitarian crisis feeds, and arms/security research datasets.",
+    "icon": "Compass",
+    "subcategories": ["Global Event Streams", "Armed Conflict Monitoring", "Humanitarian Intelligence", "Defense & Arms Data"]
+  },
+  {
+    "id": "cat-32",
+    "category_number": 32,
+    "name": "Academic and Scientific Intelligence",
+    "slug": "academic-and-scientific-intelligence",
+    "group_name": "Geopolitics, Science & Verification",
+    "description": "Scholarly citation graphs, preprints, researcher identifiers, biomedical literature, and open scientific metadata.",
+    "icon": "GraduationCap",
+    "subcategories": ["Scholarly Graphs", "Preprints & Biomedical Literature", "Researcher Identifiers", "DOI & Citation Metadata"]
+  },
+  {
+    "id": "cat-33",
+    "category_number": 33,
+    "name": "GitHub and Developer Intelligence",
+    "slug": "github-and-developer-intelligence",
+    "group_name": "Code, Apps & Digital Forensics",
+    "description": "Source code search engines, secret scanners, open-source dependency graphs, and developer repository platforms.",
+    "icon": "Code2",
+    "subcategories": ["Code Hosting & Commit History", "Cross-Repo Code Search", "Secret Scanning", "Supply-Chain & Dependencies"]
+  },
+  {
+    "id": "cat-34",
+    "category_number": 34,
+    "name": "Application and APK Intelligence",
+    "slug": "application-and-apk-intelligence",
+    "group_name": "Code, Apps & Digital Forensics",
+    "description": "Mobile application decompilation, APK/IPA security auditing, tracker inspection, and dynamic instrumentation.",
+    "icon": "Smartphone",
+    "subcategories": ["Mobile Security Frameworks", "APK Decompilation & Reversing", "Tracker & Permission Analysis"]
+  },
+  {
+    "id": "cat-35",
+    "category_number": 35,
+    "name": "Document and Metadata Intelligence",
+    "slug": "document-and-metadata-intelligence",
+    "group_name": "Code, Apps & Digital Forensics",
+    "description": "Document parsing, hidden metadata extraction, metadata scrubbing, and web evidence preservation.",
+    "icon": "FileSearch",
+    "subcategories": ["Content & Metadata Extraction", "Web Evidence Preservation", "Metadata Sanitization"]
+  },
+  {
+    "id": "cat-36",
+    "category_number": 36,
+    "name": "Digital Forensics",
+    "slug": "digital-forensics",
+    "group_name": "Code, Apps & Digital Forensics",
+    "description": "Disk/mobile forensic parsers, collaborative timeline analysis, memory forensics, and data decoding suites.",
+    "icon": "HardDrive",
+    "subcategories": ["Disk & File System Forensics", "Mobile Artifacts (ALEAPP/iLEAPP)", "Timeline & Memory Analysis", "Encoding & Cyber Utilities"]
+  },
+  {
+    "id": "cat-37",
+    "category_number": 37,
+    "name": "Disinformation and Fact-Checking Intelligence",
+    "slug": "disinformation-and-fact-checking-intelligence",
+    "group_name": "Geopolitics, Science & Verification",
+    "description": "Fact-check aggregators, structured claim schemas, media ecosystem mapping, and source reliability scoring.",
+    "icon": "CheckCircle2",
+    "subcategories": ["Fact-Check Databases", "Media Ecosystem Tracking", "Source Credibility & Verification"]
+  },
+  {
+    "id": "cat-38",
+    "category_number": 38,
+    "name": "IoT and Sensor Intelligence",
+    "slug": "iot-and-sensor-intelligence",
+    "group_name": "Transport & Domain Telemetry",
+    "description": "LoRaWAN networks, IoT telemetry platforms, wireless wardriving databases, and distributed citizen sensors.",
+    "icon": "Cpu",
+    "subcategories": ["IoT Telemetry Platforms", "LoRaWAN & Citizen Sensors", "Wireless & RF Databases"]
+  },
+  {
+    "id": "cat-39",
+    "category_number": 39,
+    "name": "Environmental Intelligence",
+    "slug": "environmental-intelligence",
+    "group_name": "Transport & Domain Telemetry",
+    "description": "Open air-quality networks, deforestation monitoring, meteorological agencies, and biodiversity/climate telemetry.",
+    "icon": "Leaf",
+    "subcategories": ["Air Quality Sensors", "Weather & Climate Telemetry", "Forest & Biodiversity Monitoring"]
+  },
+  {
+    "id": "cat-40",
+    "category_number": 40,
+    "name": "AI-Powered OSINT",
+    "slug": "ai-powered-osint",
+    "group_name": "AI, Automation & MCP",
+    "description": "LLM-ready web crawlers, local LLM runtimes, AI research interfaces, and AI-assisted OSINT discovery tools.",
+    "icon": "Sparkles",
+    "subcategories": ["AI Web Crawlers", "Local LLM Runtimes", "AI Investigation Assistants"]
+  },
+  {
+    "id": "cat-41",
+    "category_number": 41,
+    "name": "OSINT Automation and Agent Frameworks",
+    "slug": "osint-automation-and-agent-frameworks",
+    "group_name": "AI, Automation & MCP",
+    "description": "Multi-agent orchestration SDKs, visual workflow automation engines, and modular OSINT reconnaissance frameworks.",
+    "icon": "Workflow",
+    "subcategories": ["Multi-Agent SDKs", "Workflow Automation Engines", "Modular OSINT Frameworks"]
+  },
+  {
+    "id": "cat-42",
+    "category_number": 42,
+    "name": "MCP-Based OSINT Integrations",
+    "slug": "mcp-based-osint-integrations",
+    "group_name": "AI, Automation & MCP",
+    "description": "Model Context Protocol (MCP) specifications, official MCP servers, and verified OSINT/CTI MCP integrations.",
+    "icon": "Plug",
+    "subcategories": ["MCP Core Protocol", "Official Reference Servers", "OSINT & Security MCP Servers"]
+  },
+  {
+    "id": "cat-43",
+    "category_number": 43,
+    "name": "India-Specific OSINT Resources",
+    "slug": "india-specific-osint-resources",
+    "group_name": "Regional & Education",
+    "description": "Official Indian public data portals, corporate registries, IP registries, statutory law, space/geospatial, and central bank sources.",
+    "icon": "Flag",
+    "subcategories": ["Indian Open Government Data", "Corporate & Financial Regulators", "Indian Legal & Electoral", "Space, Geo & Infrastructure"]
+  },
+  {
+    "id": "cat-44",
+    "category_number": 44,
+    "name": "OSINT Learning and Research Resources",
+    "slug": "osint-learning-and-research-resources",
+    "group_name": "Regional & Education",
+    "description": "Curated OSINT directories, investigation methodology toolkits, community challenges, and open-source intelligence training.",
+    "icon": "BookOpen",
+    "subcategories": ["OSINT Tool Directories", "Methodology & Toolkits", "Training & Community Labs"]
+  }
+]

@@ -8,9 +8,16 @@ import type {
   ToolsResponse,
   VerificationLog,
 } from '../types';
+import { staticCatalog } from './staticCatalog';
 
 const CLIENT_ID_KEY = 'zyvera_osint_client_id';
 const ADMIN_TOKEN_KEY = 'zyvera_osint_admin_token';
+
+let backendUnavailable = false;
+
+export function isStaticCatalogMode(): boolean {
+  return backendUnavailable;
+}
 
 export function getClientId(): string {
   let id = localStorage.getItem(CLIENT_ID_KEY);
@@ -33,6 +40,12 @@ export function setAdminToken(token: string | null) {
   }
 }
 
+class BackendUnavailableError extends Error {
+  constructor() {
+    super('Backend API unavailable; switched to bundled static OSINT catalog.');
+  }
+}
+
 async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers || {});
   headers.set('x-client-id', getClientId());
@@ -44,55 +57,170 @@ async function requestJson<T>(url: string, options: RequestInit = {}): Promise<T
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(url, { ...options, headers });
+  let res: Response;
+  try {
+    res = await fetch(url, { ...options, headers });
+  } catch {
+    backendUnavailable = true;
+    throw new BackendUnavailableError();
+  }
+
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  // On static hosts (like Vercel without a Node backend), /api/* returns non-JSON 404 or SPA HTML
+  if (!ct.includes('application/json')) {
+    backendUnavailable = true;
+    throw new BackendUnavailableError();
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || `Request failed with status ${res.status}`);
   }
+  backendUnavailable = false;
   return data as T;
 }
 
+async function withStaticFallback<T>(apiCall: () => Promise<T>, fallbackCall: () => Promise<T>): Promise<T> {
+  if (backendUnavailable) {
+    return fallbackCall();
+  }
+  try {
+    return await apiCall();
+  } catch (err) {
+    if (err instanceof BackendUnavailableError) {
+      return fallbackCall();
+    }
+    throw err;
+  }
+}
+
 export const api = {
-  getCategories: () => requestJson<{ categories: Category[] }>('/api/categories'),
-  getFacets: () => requestJson<FilterFacets>('/api/facets'),
-  queryTools: (params: Record<string, string | number | undefined>) => {
-    const qs = new URLSearchParams();
-    for (const [k, v] of Object.entries(params)) {
-      if (v !== undefined && v !== '' && v !== 'all') {
-        qs.set(k, String(v));
+  getCategories: () =>
+    withStaticFallback(
+      () => requestJson<{ categories: Category[] }>('/api/categories'),
+      () => staticCatalog.getCategories()
+    ),
+
+  getFacets: () =>
+    withStaticFallback(
+      () => requestJson<FilterFacets>('/api/facets'),
+      () => staticCatalog.getFacets()
+    ),
+
+  queryTools: (params: Record<string, string | number | undefined>) =>
+    withStaticFallback(
+      () => {
+        const qs = new URLSearchParams();
+        for (const [k, v] of Object.entries(params)) {
+          if (v !== undefined && v !== '' && v !== 'all') {
+            qs.set(k, String(v));
+          }
+        }
+        return requestJson<ToolsResponse>(`/api/tools?${qs.toString()}`);
+      },
+      () => staticCatalog.queryTools(params)
+    ),
+
+  getTool: (slugOrId: string) =>
+    withStaticFallback(
+      () =>
+        requestJson<{ tool: Tool; verification_logs: VerificationLog[] }>(
+          `/api/tools/${encodeURIComponent(slugOrId)}`
+        ),
+      () => staticCatalog.getTool(slugOrId)
+    ),
+
+  getBookmarks: () =>
+    withStaticFallback(
+      () => requestJson<{ toolIds: string[] }>('/api/bookmarks'),
+      () => staticCatalog.getBookmarks()
+    ),
+
+  toggleBookmark: (toolId: string) =>
+    withStaticFallback(
+      () =>
+        requestJson<{ bookmarked: boolean; toolId: string }>(
+          `/api/bookmarks/${encodeURIComponent(toolId)}`,
+          { method: 'POST', body: JSON.stringify({}) }
+        ),
+      () => staticCatalog.toggleBookmark(toolId)
+    ),
+
+  getReport: () =>
+    withStaticFallback(
+      () => requestJson<CatalogReport>('/api/report'),
+      () => staticCatalog.getReport()
+    ),
+
+  getIntegrationsSummary: () =>
+    withStaticFallback(
+      () =>
+        requestJson<{
+          policy: {
+            browser_direct_cli_execution: boolean;
+            requires_explicit_target_authorization: boolean;
+            disclaimer: string;
+          };
+          summary: { integration_type: string; status: string; count: number }[];
+        }>('/api/integrations/summary'),
+      () => staticCatalog.getIntegrationsSummary()
+    ),
+
+  downloadExport: async (format: 'json' | 'csv') => {
+    let text = '';
+    if (!backendUnavailable) {
+      try {
+        const res = await fetch(`/api/export?format=${format}`);
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.ok && !ct.includes('text/html')) {
+          text = await res.text();
+        }
+      } catch {
+        // fall through to static export
       }
     }
-    return requestJson<ToolsResponse>(`/api/tools?${qs.toString()}`);
+    if (!text) {
+      text = await staticCatalog.exportAsString(format);
+    }
+    const blob = new Blob([text], {
+      type: format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `zyvera-osint-catalogue.${format}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   },
-  getTool: (slugOrId: string) =>
-    requestJson<{ tool: Tool; verification_logs: VerificationLog[] }>(
-      `/api/tools/${encodeURIComponent(slugOrId)}`
-    ),
-  getBookmarks: () => requestJson<{ toolIds: string[] }>('/api/bookmarks'),
-  toggleBookmark: (toolId: string) =>
-    requestJson<{ bookmarked: boolean; toolId: string }>(
-      `/api/bookmarks/${encodeURIComponent(toolId)}`,
-      { method: 'POST', body: JSON.stringify({}) }
-    ),
-  getReport: () => requestJson<CatalogReport>('/api/report'),
-  getIntegrationsSummary: () =>
-    requestJson<{
-      policy: {
-        browser_direct_cli_execution: boolean;
-        requires_explicit_target_authorization: boolean;
-        disclaimer: string;
-      };
-      summary: { integration_type: string; status: string; count: number }[];
-    }>('/api/integrations/summary'),
-  adminLogin: (username: string, password: string) =>
-    requestJson<{ token: string; user: { id: string; username: string; role: string } }>(
-      '/api/admin/login',
-      { method: 'POST', body: JSON.stringify({ username, password }) }
-    ),
-  checkAdminSession: () =>
-    requestJson<{ authenticated: boolean; user?: { username: string; role: string } }>(
-      '/api/admin/session'
-    ),
+
+  adminLogin: async (username: string, password: string) => {
+    try {
+      return await requestJson<{ token: string; user: { id: string; username: string; role: string } }>(
+        '/api/admin/login',
+        { method: 'POST', body: JSON.stringify({ username, password }) }
+      );
+    } catch (err) {
+      if (err instanceof BackendUnavailableError) {
+        throw new Error(
+          'Admin write operations require the Node.js + SQLite server (`npm run server`). Static Vercel deployments run the full read/search catalogue cleanly in read-only mode.'
+        );
+      }
+      throw err;
+    }
+  },
+
+  checkAdminSession: async () => {
+    try {
+      return await requestJson<{ authenticated: boolean; user?: { username: string; role: string } }>(
+        '/api/admin/session'
+      );
+    } catch {
+      return { authenticated: false };
+    }
+  },
+
   createTool: (payload: Record<string, unknown>) =>
     requestJson<{ tool: Tool }>('/api/admin/tools', {
       method: 'POST',

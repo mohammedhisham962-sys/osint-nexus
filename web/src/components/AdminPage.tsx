@@ -979,18 +979,20 @@ export function AdminPage({ categories, onCatalogChanged }: AdminPageProps) {
                 </p>
               </div>
               <div className="flex gap-2">
-                <a
-                  href="/api/export?format=json"
+                <button
+                  type="button"
+                  onClick={() => api.downloadExport('json')}
                   className="inline-flex items-center gap-1 rounded-xl border border-[#EDE6FF] bg-white px-3 py-1.5 text-xs font-medium text-[#6B45D1]"
                 >
                   <Download className="w-3.5 h-3.5" /> Export JSON
-                </a>
-                <a
-                  href="/api/export?format=csv"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => api.downloadExport('csv')}
                   className="inline-flex items-center gap-1 rounded-xl border border-[#EDE6FF] bg-white px-3 py-1.5 text-xs font-medium text-[#6B45D1]"
                 >
                   <Download className="w-3.5 h-3.5" /> Export CSV
-                </a>
+                </button>
               </div>
             </div>
 

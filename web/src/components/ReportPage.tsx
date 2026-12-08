@@ -51,18 +51,20 @@ export function ReportPage() {
         </div>
 
         <div className="flex flex-wrap gap-2 shrink-0">
-          <a
-            href="/api/export?format=json"
+          <button
+            type="button"
+            onClick={() => api.downloadExport('json')}
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#EDE6FF] bg-white px-4 py-2 text-xs font-semibold text-[#6B45D1] hover:border-[#C7AEFF]"
           >
             <Download className="w-4 h-4" /> Export JSON
-          </a>
-          <a
-            href="/api/export?format=csv"
+          </button>
+          <button
+            type="button"
+            onClick={() => api.downloadExport('csv')}
             className="aurora-primary-btn inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white"
           >
             <Download className="w-4 h-4" /> Export CSV
-          </a>
+          </button>
         </div>
       </section>
 

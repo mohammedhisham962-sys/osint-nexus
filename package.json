@@ -10,7 +10,9 @@
     "migrate": "node --experimental-strip-types server/src/db/migrate.ts",
     "seed": "node --experimental-strip-types server/src/db/seed.ts",
     "verify:catalog": "node --experimental-strip-types scripts/verify_catalog.ts",
-    "build:web": "npm run --prefix web build",
+    "sync:web-data": "node --experimental-strip-types scripts/sync_web_data.ts",
+    "build": "npm run build:web",
+    "build:web": "npm run sync:web-data && npm run --prefix web build",
     "test": "node --experimental-strip-types --test tests/api.test.ts tests/importer.test.ts tests/starter-coverage.test.ts"
   },
   "dependencies": {
