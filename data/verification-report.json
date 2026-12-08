@@ -1,0 +1,517 @@
+{
+  "generated_at": "2026-12-07T16:30:58.134Z",
+  "total_tools": 243,
+  "total_categories": 44,
+  "empty_categories": 0,
+  "official_url_counts": {
+    "verified_or_redirected_2xx": 210,
+    "challenge_blocked_401_403_429_503": 27,
+    "unreachable_or_error": 6
+  },
+  "maintenance_status_counts": {
+    "Active": 229,
+    "Limited": 8,
+    "Discontinued": 6,
+    "Unverified": 0
+  },
+  "runtime_tested_tools": 0,
+  "unverified_or_blocked_urls": [
+    {
+      "name": "Brave Search",
+      "official_url": "https://search.brave.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 429 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Epieos",
+      "official_url": "https://epieos.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "TGStat",
+      "official_url": "https://tgstat.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Telemetr.io",
+      "official_url": "https://telemetr.io",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "EmailRep",
+      "official_url": "https://emailrep.io",
+      "status": "unreachable",
+      "notes": "Official URL unreachable in automated check (400) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "crt.sh",
+      "official_url": "https://crt.sh",
+      "status": "unreachable",
+      "notes": "Official URL unreachable in automated check (This operation was aborted) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "AbuseIPDB",
+      "official_url": "https://www.abuseipdb.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "BGPView",
+      "official_url": "https://bgpview.io",
+      "status": "unreachable",
+      "notes": "Official URL unreachable in automated check (fetch failed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Censys",
+      "official_url": "https://search.censys.io",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "OpenCV",
+      "official_url": "https://opencv.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "TinEye",
+      "official_url": "https://tineye.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "OpenSecrets",
+      "official_url": "https://www.opensecrets.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "SOCRadar",
+      "official_url": "https://socradar.io",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "DeHashed",
+      "official_url": "https://dehashed.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Arkham Intelligence",
+      "official_url": "https://www.arkhamintelligence.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Breadcrumbs",
+      "official_url": "https://www.breadcrumbs.app",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "DeFiLlama",
+      "official_url": "https://defillama.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Flightradar24",
+      "official_url": "https://www.flightradar24.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "adsb.fi",
+      "official_url": "https://adsb.fi",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "MarineTraffic",
+      "official_url": "https://www.marinetraffic.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "World Bank Data",
+      "official_url": "https://data.worldbank.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "MuckRock",
+      "official_url": "https://www.muckrock.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "DocumentCloud",
+      "official_url": "https://www.documentcloud.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "CourtListener",
+      "official_url": "https://www.courtlistener.com",
+      "status": "unreachable",
+      "notes": "Official URL unreachable in automated check (405) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "CanLII",
+      "official_url": "https://www.canlii.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "ReliefWeb",
+      "official_url": "https://reliefweb.int",
+      "status": "unreachable",
+      "notes": "Official URL unreachable in automated check (406) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Liveuamap",
+      "official_url": "https://liveuamap.com",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Europe PMC",
+      "official_url": "https://europepmc.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "grep.app",
+      "official_url": "https://grep.app",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 429 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "MobSF",
+      "official_url": "https://mobsf.live",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Census of India",
+      "official_url": "https://censusindia.gov.in",
+      "status": "unreachable",
+      "notes": "Official URL unreachable in automated check (fetch failed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "eCourts Services India",
+      "official_url": "https://ecourts.gov.in",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Trace Labs",
+      "official_url": "https://www.tracelabs.org",
+      "status": "challenge_blocked",
+      "notes": "Official URL returned HTTP 403 (bot/WAF protection; not bypassed) | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    }
+  ],
+  "missing_licence_entries": [],
+  "discontinued_tools": [
+    {
+      "name": "WhatsMyName",
+      "official_url": "https://github.com/WebBreacher/WhatsMyName",
+      "notes": "Official URL returned HTTP 200 | GitHub repository is marked Archived by owner | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Twint",
+      "official_url": "https://github.com/twintproject/twint",
+      "notes": "Official URL returned HTTP 200 | GitHub repository is marked Archived by owner | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "BGPView",
+      "official_url": "https://bgpview.io",
+      "notes": "Official URL unreachable in automated check (fetch failed) | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "OnionScan",
+      "official_url": "https://github.com/s-rah/onionscan",
+      "notes": "Official URL returned HTTP 200 | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "Botometer",
+      "official_url": "https://botometer.osome.iu.edu",
+      "notes": "Official URL returned HTTP 200 | Repository check HTTP 200 | Runtime scan execution not performed in browser."
+    },
+    {
+      "name": "The OSINT Curious Project",
+      "official_url": "https://osintcurio.us",
+      "notes": "Official URL HTTP 200 -> https://www.osintcurio.us/ | Runtime scan execution not performed in browser."
+    }
+  ],
+  "category_coverage": [
+    {
+      "number": 1,
+      "name": "General Search Engine Intelligence",
+      "primary": 6,
+      "total": 10
+    },
+    {
+      "number": 2,
+      "name": "Person and Identity Intelligence",
+      "primary": 4,
+      "total": 10
+    },
+    {
+      "number": 3,
+      "name": "Username Intelligence",
+      "primary": 5,
+      "total": 6
+    },
+    {
+      "number": 4,
+      "name": "Social Media Intelligence (SOCMINT)",
+      "primary": 6,
+      "total": 9
+    },
+    {
+      "number": 5,
+      "name": "Email Intelligence",
+      "primary": 5,
+      "total": 10
+    },
+    {
+      "number": 6,
+      "name": "Phone Number Intelligence",
+      "primary": 3,
+      "total": 5
+    },
+    {
+      "number": 7,
+      "name": "Domain and DNS Intelligence",
+      "primary": 11,
+      "total": 18
+    },
+    {
+      "number": 8,
+      "name": "IP Address and ASN Intelligence",
+      "primary": 8,
+      "total": 10
+    },
+    {
+      "number": 9,
+      "name": "Network Intelligence",
+      "primary": 7,
+      "total": 15
+    },
+    {
+      "number": 10,
+      "name": "Website and Web Application Intelligence",
+      "primary": 6,
+      "total": 14
+    },
+    {
+      "number": 11,
+      "name": "Cloud Infrastructure Intelligence",
+      "primary": 5,
+      "total": 6
+    },
+    {
+      "number": 12,
+      "name": "Image Intelligence",
+      "primary": 5,
+      "total": 6
+    },
+    {
+      "number": 13,
+      "name": "Image Verification and Reverse Image Search",
+      "primary": 4,
+      "total": 8
+    },
+    {
+      "number": 14,
+      "name": "Video Intelligence",
+      "primary": 3,
+      "total": 4
+    },
+    {
+      "number": 15,
+      "name": "Audio Intelligence",
+      "primary": 4,
+      "total": 6
+    },
+    {
+      "number": 16,
+      "name": "Geospatial Intelligence (GEOINT)",
+      "primary": 8,
+      "total": 18
+    },
+    {
+      "number": 17,
+      "name": "Satellite Intelligence",
+      "primary": 5,
+      "total": 12
+    },
+    {
+      "number": 18,
+      "name": "Corporate and Business Intelligence",
+      "primary": 4,
+      "total": 12
+    },
+    {
+      "number": 19,
+      "name": "Financial Intelligence",
+      "primary": 4,
+      "total": 15
+    },
+    {
+      "number": 20,
+      "name": "Cyber Threat Intelligence (CTI)",
+      "primary": 6,
+      "total": 25
+    },
+    {
+      "number": 21,
+      "name": "Malware Intelligence",
+      "primary": 8,
+      "total": 16
+    },
+    {
+      "number": 22,
+      "name": "Vulnerability Intelligence",
+      "primary": 6,
+      "total": 12
+    },
+    {
+      "number": 23,
+      "name": "Public Breach and Exposure Intelligence",
+      "primary": 5,
+      "total": 13
+    },
+    {
+      "number": 24,
+      "name": "Dark Web Research",
+      "primary": 4,
+      "total": 5
+    },
+    {
+      "number": 25,
+      "name": "Blockchain and Cryptocurrency Intelligence",
+      "primary": 9,
+      "total": 9
+    },
+    {
+      "number": 26,
+      "name": "Aviation Intelligence",
+      "primary": 5,
+      "total": 5
+    },
+    {
+      "number": 27,
+      "name": "Maritime Intelligence",
+      "primary": 4,
+      "total": 5
+    },
+    {
+      "number": 28,
+      "name": "Transportation Intelligence",
+      "primary": 3,
+      "total": 8
+    },
+    {
+      "number": 29,
+      "name": "Government and Public Records Intelligence",
+      "primary": 4,
+      "total": 15
+    },
+    {
+      "number": 30,
+      "name": "Legal Intelligence",
+      "primary": 4,
+      "total": 8
+    },
+    {
+      "number": 31,
+      "name": "Geopolitical Intelligence",
+      "primary": 4,
+      "total": 10
+    },
+    {
+      "number": 32,
+      "name": "Academic and Scientific Intelligence",
+      "primary": 8,
+      "total": 10
+    },
+    {
+      "number": 33,
+      "name": "GitHub and Developer Intelligence",
+      "primary": 7,
+      "total": 8
+    },
+    {
+      "number": 34,
+      "name": "Application and APK Intelligence",
+      "primary": 4,
+      "total": 6
+    },
+    {
+      "number": 35,
+      "name": "Document and Metadata Intelligence",
+      "primary": 6,
+      "total": 9
+    },
+    {
+      "number": 36,
+      "name": "Digital Forensics",
+      "primary": 6,
+      "total": 21
+    },
+    {
+      "number": 37,
+      "name": "Disinformation and Fact-Checking Intelligence",
+      "primary": 5,
+      "total": 8
+    },
+    {
+      "number": 38,
+      "name": "IoT and Sensor Intelligence",
+      "primary": 4,
+      "total": 9
+    },
+    {
+      "number": 39,
+      "name": "Environmental Intelligence",
+      "primary": 4,
+      "total": 11
+    },
+    {
+      "number": 40,
+      "name": "AI-Powered OSINT",
+      "primary": 5,
+      "total": 14
+    },
+    {
+      "number": 41,
+      "name": "OSINT Automation and Agent Frameworks",
+      "primary": 7,
+      "total": 15
+    },
+    {
+      "number": 42,
+      "name": "MCP-Based OSINT Integrations",
+      "primary": 4,
+      "total": 4
+    },
+    {
+      "number": 43,
+      "name": "India-Specific OSINT Resources",
+      "primary": 12,
+      "total": 13
+    },
+    {
+      "number": 44,
+      "name": "OSINT Learning and Research Resources",
+      "primary": 6,
+      "total": 7
+    }
+  ]
+}

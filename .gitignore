@@ -1,0 +1,9 @@
+node_modules/
+web/node_modules/
+web/dist/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+.env
+*.log
+web/tsconfig.tsbuildinfo

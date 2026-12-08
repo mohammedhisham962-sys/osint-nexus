@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FAF9FF;
+    color: #242033;
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Manrope', 'Geist', system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: '"IBM Plex Mono"', ui-monospace, monospace;
+  }
+}
+
+/* Soft Aurora Multi-Point Atmospheric Backgrounds */
+.aurora-outer-frame {
+  background:
+    radial-gradient(65% 55% at 15% 15%, rgba(199, 174, 255, 0.45) 0%, transparent 65%),
+    radial-gradient(55% 50% at 88% 12%, rgba(212, 234, 255, 0.55) 0%, transparent 62%),
+    radial-gradient(50% 45% at 82% 85%, rgba(244, 206, 250, 0.48) 0%, transparent 65%),
+    radial-gradient(60% 50% at 12% 88%, rgba(226, 214, 255, 0.42) 0%, transparent 65%),
+    linear-gradient(155deg, #F1ECFA 0%, #FAF9FF 45%, #F4F0FD 100%);
+}
+
+.aurora-landing-stage {
+  background:
+    radial-gradient(52% 46% at 50% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.58) 55%, transparent 100%),
+    radial-gradient(45% 42% at 14% 38%, rgba(214, 236, 255, 0.65) 0%, transparent 68%),
+    radial-gradient(48% 45% at 86% 32%, rgba(244, 214, 252, 0.62) 0%, transparent 68%),
+    radial-gradient(58% 48% at 50% 88%, rgba(228, 216, 255, 0.65) 0%, transparent 72%),
+    linear-gradient(180deg, #FAF9FF 0%, #F5F2FC 58%, #EDE6FF 100%);
+}
+
+.aurora-header-banner {
+  background:
+    radial-gradient(46% 120% at 92% 35%, rgba(226, 214, 255, 0.55) 0%, transparent 72%),
+    radial-gradient(35% 100% at 75% 70%, rgba(217, 237, 255, 0.42) 0%, transparent 70%),
+    linear-gradient(180deg, #FFFFFF 0%, #FAF9FF 100%);
+}
+
+.aurora-mist-panel {
+  background:
+    radial-gradient(75% 90% at 100% 0%, rgba(237, 230, 255, 0.72) 0%, transparent 65%),
+    radial-gradient(65% 80% at 0% 100%, rgba(224, 240, 255, 0.48) 0%, transparent 65%),
+    #FFFFFF;
+}
+
+.aurora-primary-btn {
+  background: linear-gradient(135deg, #8B60E6 0%, #9670E8 52%, #B08BFF 100%);
+  box-shadow: 0 8px 20px -5px rgba(150, 112, 232, 0.44);
+}
+
+.aurora-primary-btn:hover {
+  background: linear-gradient(135deg, #7D52DC 0%, #8C63E4 52%, #A47DF8 100%);
+  box-shadow: 0 10px 24px -5px rgba(150, 112, 232, 0.52);
+}
+
+.aurora-glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 12px 32px -12px rgba(150, 112, 232, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.porcelain-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EDE6FF;
+  box-shadow: 0 2px 10px -2px rgba(36, 32, 51, 0.03), 0 1px 2px rgba(150, 112, 232, 0.04);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.porcelain-card:hover {
+  border-color: #C7AEFF;
+  box-shadow: 0 12px 28px -10px rgba(150, 112, 232, 0.16), 0 4px 10px -4px rgba(36, 32, 51, 0.04);
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #7F56DD 0%, #9670E8 55%, #B893FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal pill scrollers while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gentle ambient float animation for 3D aurora ribbons */
+@keyframes auroraFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.8deg);
+  }
+}
+
+.animate-aurora-float {
+  animation: auroraFloat 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-float {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars for sidebar & data tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(199, 174, 255, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 112, 232, 0.65);
+}

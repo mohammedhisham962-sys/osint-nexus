@@ -1,0 +1,21 @@
+{
+  "name": "zyvera-osint-nexus",
+  "version": "1.0.0",
+  "description": "ZYVERA OSINT NEXUS — Comprehensive Open Source Intelligence Tool Directory & Research Platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-strip-types server/src/server.ts",
+    "server": "node --experimental-strip-types server/src/server.ts",
+    "migrate": "node --experimental-strip-types server/src/db/migrate.ts",
+    "seed": "node --experimental-strip-types server/src/db/seed.ts",
+    "verify:catalog": "node --experimental-strip-types scripts/verify_catalog.ts",
+    "build:web": "npm run --prefix web build",
+    "test": "node --experimental-strip-types --test tests/api.test.ts tests/importer.test.ts tests/starter-coverage.test.ts"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "author": "Zyvera OSINT Nexus",
+  "license": "MIT"
+}
